@@ -1,0 +1,37 @@
+Autor: Emel Urbaez
+Proyecto: psf/requests
+
+1. sessions.py, línea 478: verify empieza activado por defecto.
+2. sessions.py, líneas 760 y 784: la sesión usa su valor por defecto
+   si falta verify y pasa las opciones al adaptador.
+   En adapters.py, línea 668, send pasa verify a cert_verify.
+3. adapters.py, línea 337: cert_verify configura CERT_REQUIRED
+   cuando corresponde verificar el certificado.
+
+Evidencia: lectura del código en GitHub.
+
+Prueba local: valor de verify en una sesión nueva.
+Versión probada: requests 2.34.2.
+Resultado esperado: True.
+Resultado observado: True.
+Conclusión: la sesión activa la verificación HTTPS por defecto.
+Alcance: comprobé el valor inicial sin abrir una conexión.
+
+Prueba local: paso de verify desde la sesión hasta el adaptador.
+Versión probada: requests 2.34.2.
+Resultado esperado: True.
+Resultado observado: el adaptador simulado recibió verify=True.
+Alcance: comprobé el paso de la opción sin conectarme a un servidor.
+
+Prueba local: configuración del certificado con verify=True.
+Resultado esperado: CERT_REQUIRED.
+Resultado observado: CERT_REQUIRED.
+Alcance: el adaptador configuró la verificación en una conexión simulada.
+
+Resultado observado: requests lanzó OSError porque la ruta
+al archivo de certificados no existía.
+
+Conclusión: en requests 2.34.2 confirmé que la sesión inicia con
+verify=True, que ese valor llega al adaptador, que el adaptador
+configura CERT_REQUIRED y que rechaza una ruta inexistente.
+Las pruebas fueron locales y usaron objetos simulados.
