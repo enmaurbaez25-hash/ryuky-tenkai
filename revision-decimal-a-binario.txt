@@ -1,0 +1,22 @@
+Mi primera revisión de entrada de datos
+
+Autor: Emel Urbaez
+Proyecto: TheAlgorithms/Python
+Archivo revisado: conversions/decimal_to_binary.py
+
+Qué revisé
+Seguí el dato desde que la persona lo escribe hasta que el programa
+muestra el resultado. En la línea 109, input() lee el dato del teclado.
+En las líneas 94 a 100, el programa quita espacios y revisa la entrada
+antes de convertirla con int() en la línea 101.
+
+Prueba 1: número válido
+Entrada: 7
+Resultado esperado: 0b111
+Resultado observado: 0b111
+Estado: confirmado en PowerShell.
+
+Prueba 2: entrada vacía
+Entrada: presionar Enter sin escribir nada.
+Resultado esperado: ValueError: No input value was provided
+Estado: confirmado en PowerShell en dos ejecuciones.
